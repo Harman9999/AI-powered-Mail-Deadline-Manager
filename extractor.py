@@ -24,6 +24,12 @@ def extract_deadline(email):
                 - The description must explain the actual task.
                 - Do not invent requirements not mentioned in the email.
                 - If there is no deadline, return null for the other fields.
+                - Always include every required JSON field.
+                - Exclude login verification codes and security alerts.
+                - Exclude promotional emails and advertisements.
+                - Distinguish event start dates from actual deadlines.
+                - Only extract deadlines that require meaningful user action.
+                - Do not invent missing dates or times.
                 """
             },
             {

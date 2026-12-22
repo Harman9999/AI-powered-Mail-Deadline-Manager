@@ -4,7 +4,7 @@ from email.parser import BytesParser
 from bs4 import BeautifulSoup
 
 
-def get_emails(service, limit=10):
+def get_emails(service, limit=200):
     response = service.users().messages().list(
         userId="me",
         labelIds=["INBOX"],
