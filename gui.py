@@ -93,8 +93,8 @@ class MainWindow(QWidget):
         self.refresh_deadlines()
 
         if self.worker.error:
-            self.status.setText("Scan failed. Check terminal.")
-            print(self.worker.error)
+            self.status.setWordWrap(True)
+            self.status.setText(f"Scan failed: {self.worker.error}")
         else:
             self.status.setText("Scan completed successfully.")
 

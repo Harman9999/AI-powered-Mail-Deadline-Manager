@@ -1,7 +1,9 @@
 import sqlite3
 
+from paths import DB_PATH
+
 def initialize_db():
-    with sqlite3.connect("deadlines.db") as conn:
+    with sqlite3.connect(DB_PATH) as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS email_results (
                 email_id TEXT PRIMARY KEY,
@@ -14,7 +16,7 @@ def initialize_db():
         """)
 
 def is_processed(email_id):
-    with sqlite3.connect("deadlines.db") as conn:
+    with sqlite3.connect(DB_PATH) as conn:
         result = conn.execute(
             "SELECT 1 FROM email_results WHERE email_id = ?",
             (email_id,)
@@ -23,7 +25,7 @@ def is_processed(email_id):
         return result is not None
     
 def save_result(email_id, result):
-    with sqlite3.connect("deadlines.db") as conn:
+    with sqlite3.connect(DB_PATH) as conn:
         conn.execute("""
             INSERT OR IGNORE INTO email_results
             (email_id, has_deadline, title, description, due_date, due_time)
@@ -38,7 +40,7 @@ def save_result(email_id, result):
         ))
 
 def get_deadlines():
-    with sqlite3.connect("deadlines.db") as conn:
+    with sqlite3.connect(DB_PATH) as conn:
         return conn.execute("""
             SELECT title, description, due_date, due_time
             FROM email_results

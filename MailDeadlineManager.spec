@@ -5,7 +5,7 @@ a = Analysis(
     ['gui.py'],
     pathex=[],
     binaries=[],
-    datas=[('images', 'images')],
+    datas=[('images', 'images'), ('gmail.json', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
