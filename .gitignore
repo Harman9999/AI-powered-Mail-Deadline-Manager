@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.db
+gmail.json
+token.json
+.env
+.venv/
