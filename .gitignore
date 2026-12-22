@@ -5,3 +5,5 @@ gmail.json
 token.json
 .env
 .venv/
+build/
+dist/

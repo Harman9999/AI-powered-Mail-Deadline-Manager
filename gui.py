@@ -1,10 +1,11 @@
 import sys
+import ctypes
 
 from db import initialize_db, get_deadlines
 from worker import ScanWorker
-
+from pathlib import Path
 from PySide6.QtCore import QDate, QTimer, Slot
-from PySide6.QtGui import QColor, QTextCharFormat
+from PySide6.QtGui import QColor, QTextCharFormat, QIcon
 from PySide6.QtWidgets import (
     QApplication,
     QWidget,
@@ -154,9 +155,19 @@ if __name__ == "__main__":
 
     initialize_db()
 
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+        "Harman.MailDeadlineManager"
+    )
+
     app = QApplication(sys.argv)
 
+    icon_path = Path(__file__).parent / "images" / "D letter icon.png"
+    icon = QIcon(str(icon_path))
+
+    app.setWindowIcon(icon)
+
     window = MainWindow()
+    window.setWindowIcon(icon)
     window.show()
 
     sys.exit(app.exec())
