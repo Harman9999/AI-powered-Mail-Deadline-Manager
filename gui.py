@@ -21,6 +21,7 @@ class MainWindow(QWidget):
 
     def __init__(self):
         super().__init__()
+        self.closing = False
 
         self.setWindowTitle("MailDeadlineManager")
         self.resize(1000, 600)
@@ -82,6 +83,10 @@ class MainWindow(QWidget):
 
     @Slot()
     def scan_finished(self):
+        if self.closing:
+            self.worker.wait()
+            QApplication.instance().quit()
+            return
         self.scan_button.setEnabled(True)
 
         self.refresh_deadlines()
@@ -137,7 +142,9 @@ class MainWindow(QWidget):
 
     def closeEvent(self, event):
         if self.worker.isRunning():
-            self.status.setText("Please wait for the scan to finish.")
+            self.closing = True
+            self.worker.requestInterruption()
+            self.hide()
             event.ignore()
         else:
             event.accept()

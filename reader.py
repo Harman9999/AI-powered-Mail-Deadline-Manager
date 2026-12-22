@@ -4,7 +4,7 @@ from email.parser import BytesParser
 from bs4 import BeautifulSoup
 
 
-def get_emails(service, limit=200):
+def get_emails(service, limit=10, should_stop=lambda: False):
     response = service.users().messages().list(
         userId="me",
         labelIds=["INBOX"],
@@ -15,6 +15,8 @@ def get_emails(service, limit=200):
     emails = []
 
     for message in response.get("messages", []):
+        if should_stop():
+            break
         raw_email = service.users().messages().get(
             userId="me",
             id=message["id"],

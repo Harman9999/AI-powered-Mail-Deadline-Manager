@@ -12,6 +12,6 @@ class ScanWorker(QThread):
         self.error = None
 
         try:
-            scan_emails()
+            scan_emails(should_stop=self.isInterruptionRequested)
         except Exception as e:
             self.error = str(e)

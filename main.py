@@ -4,13 +4,22 @@ from extractor import extract_deadline
 from db import initialize_db, is_processed, save_result
 
 
-def scan_emails():
+def scan_emails(should_stop=lambda: False):
     initialize_db()
 
     service = connect_gmail()
-    emails = get_emails(service, limit=99)
+    emails = get_emails(
+        service,
+        limit=80,
+        should_stop=should_stop
+    )
 
     for email in emails:
+
+        if should_stop():
+            print("Scan cancelled.")
+            return
+        
         if is_processed(email["id"]):
             print("Skipping processed email")
             continue
