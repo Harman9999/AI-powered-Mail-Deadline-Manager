@@ -88,15 +88,25 @@ class MainWindow(QWidget):
             self.worker.wait()
             QApplication.instance().quit()
             return
+
         self.scan_button.setEnabled(True)
+        self.scan_button.setText("Scan Now")
 
         self.refresh_deadlines()
 
         if self.worker.error:
-            self.status.setWordWrap(True)
-            self.status.setText(f"Scan failed: {self.worker.error}")
+            print(self.worker.error)
+
+            if "rateLimitExceeded" in self.worker.error:
+                self.status.setText("Scan limit reached. Try again shortly.")
+            else:
+                self.status.setText("Scan failed. Please try again.")
+
+            self.status.setStyleSheet("color: #f87171;")
+
         else:
             self.status.setText("Scan completed successfully.")
+            self.status.setStyleSheet("color: #4ade80;")
 
     def refresh_deadlines(self):
         self.deadlines = get_deadlines()
@@ -160,6 +170,8 @@ if __name__ == "__main__":
     )
 
     app = QApplication(sys.argv)
+    style_path = Path(__file__).parent / "style.qss"
+    app.setStyleSheet(style_path.read_text(encoding="utf-8"))
 
     icon_path = Path(__file__).parent / "images" / "D letter icon.png"
     icon = QIcon(str(icon_path))
